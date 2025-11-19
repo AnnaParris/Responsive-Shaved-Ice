@@ -1,0 +1,158 @@
+body {
+    background-color: darkgray;
+}
+
+header {
+    color:aliceblue;
+    background-color: blueviolet;
+    padding: 15px;
+    display:flex;
+    align-items: center;
+    justify-content:space-between;
+}
+
+nav {
+    display: flex;
+    flex-direction:row;
+    list-style-type: none;
+}
+li {
+    padding: 2px;
+}
+
+main {
+    background-color: blueviolet;
+    padding:15px;
+    
+}
+
+.heading {
+    color:blueviolet;
+    background-color: aliceblue;
+    margin:10px;
+    padding:15px;
+}
+
+.sub1, .sub2 {
+    color: blueviolet;
+    background-color: aliceblue;
+    margin:10px;
+    padding:15px;
+}
+
+aside {
+    color: blueviolet;
+    background-color: aliceblue;
+    padding:15px;
+
+}
+
+footer {
+    color:black;
+    padding: 15px;
+}
+
+@media screen and (max-width: 480px) {
+    body {
+        display:grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        grid-template-areas: 
+        "header header header header"
+        "";
+    }
+
+    header {
+        grid-area: header;
+    }
+
+    main {
+         
+    }
+
+    .heading {
+         grid-area:heading
+    }
+
+    .sub1{
+         grid-area:sub1;
+    }
+
+     .sub2 {
+         grid-area:sub2;
+    }
+
+    aside {
+         grid-area:aside;
+    }
+
+    footer {
+        grid-area:footer;
+    }
+}
+
+@media screen and (max-width: 960px) {
+        body {
+        display:grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-areas: 
+        "header header header"
+        "heading pic pic "
+        "heading sub1 sub2"
+        "pic aside aside"
+        "footer footer footer";        
+    }
+
+    header {
+        grid-area: header;
+    }
+
+    main {
+         
+    }
+
+    .heading {
+         grid-area:heading
+    }
+
+    .sub1{
+         grid-area:sub1;
+    }
+
+     .sub2 {
+         grid-area:sub2;
+    }
+
+    aside {
+         grid-area:aside;
+    }
+
+    footer {
+        grid-area:footer;
+    }
+}
+
+@media screen and (min-width: 960px) {
+    header {
+
+    }
+
+    main {
+
+    }
+
+    .heading {
+
+    }
+
+    .sub1, .sub2 {
+
+    }
+
+    aside {
+
+    }
+
+    footer {
+
+    }
+}
