@@ -17,117 +17,176 @@ nav {
     list-style-type: none;
 }
 li {
+    color:aliceblue;
     padding: 2px;
 }
 
 main {
     background-color: blueviolet;
-    padding:15px;
+    padding:15px;   
+    margin:10px;
+}
+
+.pic {
     
+    width: 100%;
+    margin-bottom: 8px;
+    
+    border-radius:8px;
+}
+
+.heading, .sub1, .sub2, aside {
+    color: blueviolet;
+    background-color: aliceblue;
+    margin:10px;
+    padding:15px;
+}
+
+.order {
+    color:blueviolet;
+    background-color: aliceblue;
+    text-align: center;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    margin-right:8px;
+    border:1px solid aqua;
+    display:flex;
+    justify-content: center;
+    align-self:center;
+    grid-area:order;
+}
+
+.order:hover {
+    color:rgb(123, 38, 202);
+    background-color:rgba(240, 248, 255, 0.555);
+}
+
+header {
+    grid-area:header;
 }
 
 .heading {
-    color:blueviolet;
-    background-color: aliceblue;
-    margin:10px;
-    padding:15px;
+    grid-area:heading;
 }
 
-.sub1, .sub2 {
-    color: blueviolet;
-    background-color: aliceblue;
-    margin:10px;
-    padding:15px;
+.sub1 {
+    grid-area:sub1;
+}
+
+.sub2 {
+    grid-area:sub2;
 }
 
 aside {
-    color: blueviolet;
-    background-color: aliceblue;
-    padding:15px;
+    grid-area:aside;
+}
 
+.s1 {
+    grid-area:s1;
+}
+
+.s2 {
+    grid-area:s2;
+}
+
+.s3 {
+    grid-area:s3;
+}
+
+.s4 {
+    grid-area:s4;
+}
+
+.s5 {
+    grid-area:s5;
 }
 
 footer {
-    color:black;
+    color:seashell;
     padding: 15px;
+    text-align:center;
+    grid-area:footer;
 }
 
 @media screen and (max-width: 480px) {
-    body {
+    body.container {
+       display:grid;
+       grid-template-columns: 1fr fr;
+       grid-template-areas: 
+       "header header"
+       "main main"
+       "aside aside"
+       "footer footer";
+    }
+    nav{
+        flex-flow:column;
+        margin-left: 8px;
+    }
+    main.c1 {
+         margin:5px;
+        display: grid;
+        grid-template-columns:1fr 1fr;
+        grid-template-areas:
+        "s1 heading"
+        "order order"
+        "s2 sub1"
+        "s3 sub2"
+        "s5 s5";
+        
+    }
+
+    .pic {
+        justify-self: center;
+        width:100%;
+    }
+
+    .h1 {
+         width:25%;
+    }
+     
+    .s4{
+        display:none;
+    }
+   
+    .heading {
+         grid-area: heading;
+    }
+}
+
+@media screen and (min-width: 480px) {
+    body .container {
         display:grid;
         grid-template-columns: 1fr 1fr 1fr 1fr;
         grid-template-areas: 
         "header header header header"
-        "";
+        "s1 heading heading heading"
+        "s1 s2 s3 s4"
+        " order order sub1 sub2"
+        "aside aside aside aside"
+        "footer footer footer footer";        
     }
 
-    header {
-        grid-area: header;
+        main.c1 {
+         margin:5px;
+        display: grid;
+        grid-template-columns:1fr 1fr 1fr 1fr;
+        grid-template-areas:
+        "s1 heading heading heading"
+        "order s2 s3 s4"
+        "sub1 sub1 sub2 sub2"
+        "aside aside aside aside"
+        "footer footer footer footer";
+        
     }
 
-    main {
-         
+    .pic {
+        width:60%;
     }
-
-    .heading {
-         grid-area:heading
+    .s2,.s3,.s4 {
+        width: 100%;
     }
-
-    .sub1{
-         grid-area:sub1;
-    }
-
-     .sub2 {
-         grid-area:sub2;
-    }
-
-    aside {
-         grid-area:aside;
-    }
-
-    footer {
-        grid-area:footer;
-    }
-}
-
-@media screen and (max-width: 960px) {
-        body {
-        display:grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        grid-template-areas: 
-        "header header header"
-        "heading pic pic "
-        "heading sub1 sub2"
-        "pic aside aside"
-        "footer footer footer";        
-    }
-
-    header {
-        grid-area: header;
-    }
-
-    main {
-         
-    }
-
-    .heading {
-         grid-area:heading
-    }
-
-    .sub1{
-         grid-area:sub1;
-    }
-
-     .sub2 {
-         grid-area:sub2;
-    }
-
-    aside {
-         grid-area:aside;
-    }
-
-    footer {
-        grid-area:footer;
+    .h1 {
+        width:25%;
     }
 }
 
@@ -144,7 +203,11 @@ footer {
 
     }
 
-    .sub1, .sub2 {
+    .sub1 {
+
+    }
+
+    .sub2 {
 
     }
 
